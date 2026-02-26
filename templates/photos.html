@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html
+  xmlns:th="https://www.thymeleaf.org"
+  th:replace="~{modules/layout :: layout(_head = null,_content = ~{::content},_title = '瞬间',page_js = null)}"
+>
+  <th:block
+    th:fragment="content"
+    th:with="banner_img_height = ${#conversions.convert(theme.config.category.banner_img_height, 'java.lang.Integer')}"
+  >
+    <ul>
+      <th:block th:each="group : ${groups}">
+        <h2 th:text="${group.spec.displayName}"></h2>
+        <ul>
+            <li th:each="photo : ${group.photos}">
+                <img th:src="${photo.spec.url}" th:alt="${photo.spec.displayName}" width="280">
+            </li>
+        </ul>
+      </th:block>
+    </ul>
+  </th:block>
+</html>
